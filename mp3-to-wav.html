@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MP3 to WAV - ConvertWave</title>
+
+<style>
+
+body{
+    background:#0f172a;
+    color:white;
+    font-family:Arial,sans-serif;
+    margin:0;
+    text-align:center;
+}
+
+header{
+    background:#2563eb;
+    padding:20px;
+}
+
+.container{
+    width:90%;
+    max-width:600px;
+    margin:30px auto;
+}
+
+.card{
+    background:#1e293b;
+    padding:25px;
+    border-radius:15px;
+}
+
+input[type=file]{
+    width:100%;
+    margin:20px 0;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    font-size:18px;
+    margin-top:10px;
+    cursor:pointer;
+}
+
+button:disabled{
+    background:#555;
+}
+
+progress{
+    width:100%;
+    height:18px;
+    margin-top:20px;
+}
+
+.ad{
+    margin-top:30px;
+    background:#334155;
+    padding:20px;
+    border-radius:10px;
+    color:#cbd5e1;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>🎵 MP3 → WAV</h1>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Select MP3 File</h2>
+
+<input type="file" id="file" accept=".mp3">
+
+<p id="filename">No file selected</p>
+
+<button onclick="convert()">Convert</button>
+
+<button id="download" disabled>Download WAV</button>
+
+<progress id="progress" value="0" max="100"></progress>
+
+<div class="ad">
+Google AdSense Space
+</div>
+
+</div>
+
+</div>
+
+<!-- API Files -->
+<script src="../api/config.js"></script>
+<script src="../api/upload.js"></script>
+
+<!-- Page Script -->
+<script>
+
+const file = document.getElementById("file");
+const filename = document.getElementById("filename");
+const progress = document.getElementById("progress");
+const download = document.getElementById("download");
+
+file.onchange = () => {
+    if(file.files.length > 0){
+        filename.innerHTML = file.files[0].name;
+    }
+}
+
+function convert(){
+
+    let i = 0;
+
+    let timer = setInterval(() => {
+
+        i += 10;
+
+        progress.value = i;
+
+        if(i >= 100){
+
+            clearInterval(timer);
+
+            alert("Conversion completed! Backend will be connected later.");
+
+            download.disabled = false;
+
+        }
+
+    },200);
+
+}
+
+download.onclick = () => {
+    alert("Download feature will work after the backend is connected.");
+}
+
+</script>
+
+</body>
+</html>
