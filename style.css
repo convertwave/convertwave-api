@@ -62,26 +62,30 @@ p{
 ========================== */
 
 .header{
-    background:linear-gradient(135deg,#2563eb,#1d4ed8);
-    padding:20px 40px;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    background:#2563eb;
+    padding:15px 20px;
     display:flex;
     justify-content:space-between;
     align-items:center;
-    flex-wrap:wrap;
-    position:sticky;
-    top:0;
     z-index:1000;
-    box-shadow:0 4px 15px rgba(0,0,0,.3);
 }
 
-.logo h1{
+.logo{
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.menu-toggle{
+    color:white;
     font-size:34px;
-    color:#fff;
+    cursor:pointer;
+    user-select:none;
 }
-
-.logo p{
-    color:#dbeafe;
-    font-size:15px;
 }
 
 nav{
@@ -715,65 +719,59 @@ body.light-mode .footer{
    Mobile Hamburger Menu
 ========================== */
 
+/* ==========================
+   Navigation
+========================== */
+
+.header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:#2563eb;
+    box-shadow:0 2px 10px rgba(0,0,0,.2);
+}
+
 .navbar{
+    max-width:1200px;
+    margin:auto;
     display:flex;
     justify-content:space-between;
     align-items:center;
-    padding:15px 30px;
+    padding:15px 20px;
 }
 
 .logo{
-    font-size:24px;
+    color:#fff;
+    font-size:28px;
     font-weight:bold;
 }
 
-.nav-links{
-    display:flex;
-    gap:25px;
-}
-
-.nav-links a{
-    text-decoration:none;
-    color:white;
-    font-size:16px;
-}
-
 .menu-toggle{
-    display:none;
-    font-size:30px;
+    color:#fff;
+    font-size:32px;
     cursor:pointer;
 }
 
+.nav-links{
+    display:none;
+    position:absolute;
+    top:70px;
+    left:0;
+    width:100%;
+    background:#1e3a8a;
+}
 
-/* Mobile View */
+.nav-links a{
+    display:block;
+    color:#fff;
+    text-decoration:none;
+    padding:15px;
+    border-bottom:1px solid rgba(255,255,255,.15);
+}
 
-@media(max-width:768px){
-
-    .menu-toggle{
-        display:block;
-    }
-
-    .nav-links{
-
-        position:absolute;
-        top:70px;
-        left:0;
-        width:100%;
-        background:#111827;
-        flex-direction:column;
-        text-align:center;
-        padding:20px;
-        display:none;
-    }
-
-    .nav-links a{
-        padding:15px;
-    }
-
-    .nav-links.active{
-        display:flex;
-    }
-
+.nav-links.active{
+    display:block;
+}
 }
 
 /* ==========================

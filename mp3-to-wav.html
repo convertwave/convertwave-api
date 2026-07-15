@@ -1,153 +1,177 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MP3 to WAV - ConvertWave</title>
 
-<style>
+<title>MP3 to WAV Converter | ConvertWave</title>
 
-body{
-    background:#0f172a;
-    color:white;
-    font-family:Arial,sans-serif;
-    margin:0;
-    text-align:center;
-}
+<link rel="stylesheet" href="../style.css">
 
-header{
-    background:#2563eb;
-    padding:20px;
-}
-
-.container{
-    width:90%;
-    max-width:600px;
-    margin:30px auto;
-}
-
-.card{
-    background:#1e293b;
-    padding:25px;
-    border-radius:15px;
-}
-
-input[type=file]{
-    width:100%;
-    margin:20px 0;
-}
-
-button{
-    width:100%;
-    padding:15px;
-    border:none;
-    border-radius:10px;
-    background:#2563eb;
-    color:white;
-    font-size:18px;
-    margin-top:10px;
-    cursor:pointer;
-}
-
-button:disabled{
-    background:#555;
-}
-
-progress{
-    width:100%;
-    height:18px;
-    margin-top:20px;
-}
-
-.ad{
-    margin-top:30px;
-    background:#334155;
-    padding:20px;
-    border-radius:10px;
-    color:#cbd5e1;
-}
-
-</style>
+<script src="../script.js" defer></script>
 
 </head>
 
 <body>
 
-<header>
-<h1>🎵 MP3 → WAV</h1>
+<header class="header">
+
+<div class="navbar">
+
+<div class="logo">
+🎵 ConvertWave
+</div>
+
+<div class="nav-links">
+
+<a href="../index.html">🏠 Home</a>
+
+</div>
+
+</div>
+
 </header>
 
-<div class="container">
+<section class="hero">
 
-<div class="card">
+<div class="hero-content">
 
-<h2>Select MP3 File</h2>
+<h1>🎵 MP3 to WAV Converter</h1>
 
-<input type="file" id="file" accept=".mp3">
+<p>
+Upload your MP3 file and convert it into WAV format with high quality.
+</p>
 
-<p id="filename">No file selected</p>
+<input
+type="file"
+id="fileInput"
+accept=".mp3">
 
-<button onclick="convert()">Convert</button>
+<br><br>
 
-<button id="download" disabled>Download WAV</button>
+<button id="convertBtn">
+🔄 Convert to WAV
+</button>
 
-<progress id="progress" value="0" max="100"></progress>
+</div>
 
-<div class="ad">
-Google AdSense Space
+</section>
+
+<section class="advertisement">
+
+<h2>Advertisement</h2>
+
+<div class="ad-box">
+
+<!-- Replace this with your Google AdSense code after approval -->
+
+Google AdSense Advertisement
+
+</div>
+
+</section>
+
+<section class="download-section">
+
+<h2>⬇ Download Converted File</h2>
+
+<p>
+After your file has been converted, click the button below to download it.
+</p>
+
+<a id="downloadLink" href="#" download style="display:none;">
+
+<button>
+⬇ Download WAV File
+</button>
+
+</a>
+
+</section>
+
+<section class="features">
+
+<h2>Why Convert to WAV?</h2>
+
+<div class="feature-grid">
+
+<div class="feature-card">
+
+<h3>🎧 High Quality</h3>
+
+<p>
+WAV keeps the original audio quality.
+</p>
+
+</div>
+
+<div class="feature-card">
+
+<h3>🎼 Perfect for Editing</h3>
+
+<p>
+Great for FL Studio, Audacity and other audio editors.
+</p>
+
+</div>
+
+<div class="feature-card">
+
+<h3>⚡ Fast Conversion</h3>
+
+<p>
+Quick conversion with high performance.
+</p>
+
 </div>
 
 </div>
 
-</div>
+</section>
 
-<!-- API Files -->
-<script src="../api/config.js"></script>
-<script src="../api/upload.js"></script>
+<footer class="footer">
 
-<!-- Page Script -->
+<p>
+
+© 2026 ConvertWave. All Rights Reserved.
+
+</p>
+
+</footer>
+
 <script>
 
-const file = document.getElementById("file");
-const filename = document.getElementById("filename");
-const progress = document.getElementById("progress");
-const download = document.getElementById("download");
+// Demo only.
+// Railway backend will replace this later.
 
-file.onchange = () => {
-    if(file.files.length > 0){
-        filename.innerHTML = file.files[0].name;
-    }
-}
+const convertBtn=document.getElementById("convertBtn");
 
-function convert(){
+const downloadLink=document.getElementById("downloadLink");
 
-    let i = 0;
+convertBtn.addEventListener("click",function(){
 
-    let timer = setInterval(() => {
+const file=document.getElementById("fileInput").files[0];
 
-        i += 10;
+if(!file){
 
-        progress.value = i;
+alert("Please choose an MP3 file.");
 
-        if(i >= 100){
-
-            clearInterval(timer);
-
-            alert("Conversion completed! Backend will be connected later.");
-
-            download.disabled = false;
-
-        }
-
-    },200);
+return;
 
 }
 
-download.onclick = () => {
-    alert("Download feature will work after the backend is connected.");
-}
+alert("Your file has been uploaded.\n\nBackend conversion will be connected in the next step.");
+
+downloadLink.style.display="inline-block";
+
+downloadLink.href="#";
+
+});
 
 </script>
 
 </body>
+
 </html>

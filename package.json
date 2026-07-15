@@ -1,0 +1,16 @@
+{
+  "name": "convertwave-backend",
+  "version": "1.0.0",
+  "description": "ConvertWave Audio and Video Converter",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1",
+    "fluent-ffmpeg": "^2.1.3",
+    "ffmpeg-static": "^5.2.0"
+  }
+}
